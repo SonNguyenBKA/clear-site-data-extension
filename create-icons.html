@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Icon Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            text-align: center;
+        }
+        canvas {
+            border: 1px solid #ccc;
+            margin: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Icon Generator cho Extension</h1>
+    <p>Click vào các nút bên dưới để tạo và tải icon</p>
+    
+    <div>
+        <canvas id="icon16" width="16" height="16"></canvas>
+        <canvas id="icon48" width="48" height="48"></canvas>
+        <canvas id="icon128" width="128" height="128"></canvas>
+    </div>
+    
+    <div>
+        <button onclick="downloadIcon(16)">Tải icon16.png</button>
+        <button onclick="downloadIcon(48)">Tải icon48.png</button>
+        <button onclick="downloadIcon(128)">Tải icon128.png</button>
+    </div>
+
+    <script>
+        function drawIcon(canvas, size) {
+            const ctx = canvas.getContext('2d');
+            
+            // Background
+            ctx.fillStyle = '#4285f4';
+            ctx.fillRect(0, 0, size, size);
+            
+            // Vẽ icon thùng rác đơn giản
+            const scale = size / 128;
+            ctx.fillStyle = 'white';
+            
+            // Thân thùng rác
+            const bodyWidth = 60 * scale;
+            const bodyHeight = 80 * scale;
+            const bodyX = (size - bodyWidth) / 2;
+            const bodyY = 30 * scale;
+            
+            ctx.fillRect(bodyX, bodyY, bodyWidth, bodyHeight);
+            
+            // Nắp thùng rác
+            const lidWidth = 80 * scale;
+            const lidHeight = 15 * scale;
+            const lidX = (size - lidWidth) / 2;
+            const lidY = 20 * scale;
+            
+            ctx.fillRect(lidX, lidY, lidWidth, lidHeight);
+            
+            // Các đường ngang
+            ctx.strokeStyle = '#4285f4';
+            ctx.lineWidth = 3 * scale;
+            for (let i = 0; i < 3; i++) {
+                const y = bodyY + 20 * scale + i * 25 * scale;
+                ctx.beginPath();
+                ctx.moveTo(bodyX + 10 * scale, y);
+                ctx.lineTo(bodyX + bodyWidth - 10 * scale, y);
+                ctx.stroke();
+            }
+        }
+
+        function downloadIcon(size) {
+            const canvas = document.getElementById(`icon${size}`);
+            const link = document.createElement('a');
+            link.download = `icon${size}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        // Vẽ các icon khi trang load
+        window.onload = () => {
+            drawIcon(document.getElementById('icon16'), 16);
+            drawIcon(document.getElementById('icon48'), 48);
+            drawIcon(document.getElementById('icon128'), 128);
+        };
+    </script>
+</body>
+</html>
+
